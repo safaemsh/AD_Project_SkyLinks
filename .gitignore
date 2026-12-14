@@ -1,5 +1,6 @@
 # Environnement Python
 .venv/
+.venv-*/
 venv/
 env/
 
@@ -19,3 +20,6 @@ __pycache__/
 
 # Variables sensibles
 .env
+
+# Documentation et rapports locaux
+reports/

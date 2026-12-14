@@ -175,7 +175,7 @@ def generate_validation_report():
     """Exécute toutes les validations."""
 
     print("=" * 55)
-    print("VALIDATION FINALE DES DONNÉES — SKYLINKS")
+    print("VALIDATION FINALE DES DONNÉES")
     print("=" * 55)
 
     try:
