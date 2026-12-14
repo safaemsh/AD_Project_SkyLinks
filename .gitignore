@@ -1,0 +1,21 @@
+# Environnement Python
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# VS Code
+.vscode/
+
+# Fichiers temporaires
+*.log
+.DS_Store
+
+# Variables sensibles
+.env
