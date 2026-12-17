@@ -56,6 +56,30 @@ def graph_summary(G):
     return pd.DataFrame(summary.items(), columns=["indicateur", "valeur"])
 
 
+def degree_table(G):
+    """
+    Degrés de chaque aéroport dans le graphe orienté.
+
+    - in_degree : nombre d'aéroports qui ont une liaison vers lui
+    - out_degree : nombre d'aéroports qu'il dessert
+    - degree : nombre d'aéroports différents reliés (dans un sens ou l'autre)
+    """
+
+    G_und = G.to_undirected()
+
+    df = pd.DataFrame({
+        "in_degree": dict(G.in_degree()),
+        "out_degree": dict(G.out_degree()),
+        "degree": dict(G_und.degree()),
+    })
+
+    infos = pd.DataFrame.from_dict(dict(G.nodes(data=True)), orient="index")
+    df = infos[["IATA", "Name", "City", "Country"]].join(df)
+    df.index.name = "Airport_ID"
+
+    return df.sort_values("degree", ascending=False)
+
+
 if __name__ == "__main__":
     G = load_graph()
     print(graph_summary(G))
