@@ -2,9 +2,13 @@ import networkx as nx
 import pandas as pd
 
 from src.data.data_loader import load_network_data
+from src.data.load_data import PROJECT_ROOT
 
 # attributs des aéroports qu'on garde sur les noeuds
 Node_Columns = ["Name", "City", "Country", "IATA", "Latitude", "Longitude"]
+
+# résultats coûteux à calculer, sauvegardés une fois pour toutes (utilisés par l'interface)
+RESULTS_DIR = PROJECT_ROOT / "data" / "results"
 
 #On regroupe les routes par couple (source, destination).
 def aggregate_routes(routes, keep_loops=False):
@@ -98,6 +102,65 @@ def degree_table(G):
     df.index.name = "Airport_ID"
 
     return df.sort_values("degree", ascending=False)
+
+
+def compute_centralities(G, k=None, seed=42):
+    """
+    Calcule quatre centralités pour chaque aéroport et les renvoie dans un DataFrame.
+
+    - degree_centrality : degré / (n - 1), sur le graphe non orienté
+      -> « qui a le plus de liaisons directes ? »
+    - betweenness : part des plus courts chemins qui passent par l'aéroport,
+      sur le graphe non orienté -> « qui est un passage obligé ? »
+    - closeness : inverse de la distance moyenne (en nombre de vols) vers les autres,
+      sur le graphe non orienté -> « qui est proche de tout le monde ? »
+      (NetworkX applique la correction de Wasserman-Faust pour les petites composantes)
+    - pagerank : sur le graphe orienté -> « qui est relié à des aéroports importants ? »
+
+    Choix :
+    - non orienté pour betweenness et closeness : 97,8 % des liaisons sont réciproques
+      (les résultats orienté / non orienté sont quasi identiques) et le graphe orienté
+      n'est pas fortement connexe, ce qui rend les distances orientées mal définies ;
+    - aucune pondération : route_count n'est pas un nombre de vols, et une distance
+      « en nombre de correspondances » est plus simple à interpréter ;
+    - k=None : betweenness exacte (≈ 1 min). Un entier k donne une approximation
+      plus rapide par échantillonnage de k noeuds (reproductible grâce à seed).
+    """
+    G_und = G.to_undirected()
+
+    df = pd.DataFrame({
+        "degree_centrality": nx.degree_centrality(G_und),
+        "betweenness": nx.betweenness_centrality(G_und, k=k, seed=seed),
+        "closeness": nx.closeness_centrality(G_und),
+        "pagerank": nx.pagerank(G, alpha=0.85),
+    })
+
+    infos = degree_table(G)[["IATA", "Name", "City", "Country", "degree"]]
+    df = infos.join(df)
+
+    # rangs (1 = le plus central), pratiques pour comparer les classements
+    for col in ["degree", "betweenness", "pagerank", "closeness"]:
+        df[f"rank_{col}"] = df[col].rank(ascending=False, method="min").astype(int)
+
+    return df.sort_values("betweenness", ascending=False)
+
+
+def load_centralities(G=None, recompute=False):
+    """
+    Renvoie le DataFrame de compute_centralities, en le lisant depuis
+    data/results/centralities.csv s'il existe (calcul exact, une seule fois).
+    recompute=True force le recalcul et réécrit le fichier.
+    """
+    path = RESULTS_DIR / "centralities.csv"
+    if path.exists() and not recompute:
+        return pd.read_csv(path, index_col="Airport_ID")
+
+    if G is None:
+        G = load_graph()
+    df = compute_centralities(G)
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    df.to_csv(path)
+    return df
 
 
 if __name__ == "__main__":
