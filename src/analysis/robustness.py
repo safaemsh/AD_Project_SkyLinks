@@ -2,7 +2,7 @@ import networkx as nx
 import numpy as np
 import pandas as pd
 
-from src.analysis.network import load_graph, load_centralities, undirected_weighted
+from src.analysis.network import RESULTS_DIR, load_graph, load_centralities, undirected_weighted
 
 STRATEGIES = ["random", "degree", "degree_adaptive", "betweenness"]
 
@@ -87,6 +87,18 @@ def critical_fraction(curves, threshold=0.5):
         below = grp[grp["giant_component_size"] < threshold]
         res[strategy] = below["fraction_removed"].min() if len(below) else np.nan  # NaN : seuil jamais atteint
     return pd.Series(res, name=f"fraction pour giant < {threshold:.0%}")
+
+
+# lit les courbes depuis data/results/robustness.csv, ou les calcule (≈ 10 s) et les sauvegarde
+def load_robustness(G=None, recompute=False):
+    path = RESULTS_DIR / "robustness.csv"
+    if path.exists() and not recompute:
+        return pd.read_csv(path)
+
+    curves = simulate_robustness(G)  # paramètres par défaut : 0 à 30 %, pas de 1 %, 10 tirages, seed 42
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    curves.to_csv(path, index=False)
+    return curves
 
 
 if __name__ == "__main__":

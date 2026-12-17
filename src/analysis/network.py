@@ -206,6 +206,30 @@ def community_stability(G, seeds=range(10), weight="route_count", resolution=1.0
     return pd.DataFrame(rows)
 
 
+# destinations directes d'un aéroport (pour la carte « explorer un aéroport » de l'interface)
+def airport_routes(G, airport_id):
+    rows = []
+    for dest in set(G.successors(airport_id)) | set(G.predecessors(airport_id)):  # départs et arrivées
+        out = G.edges[airport_id, dest] if G.has_edge(airport_id, dest) else {}
+        back = G.edges[dest, airport_id] if G.has_edge(dest, airport_id) else {}
+        rows.append({
+            "Airport_ID": dest,
+            **{c: G.nodes[dest][c] for c in Node_Columns},
+            "direction": "aller-retour" if out and back else ("départ" if out else "arrivée"),
+            "airline_count": max(out.get("airline_count", 0), back.get("airline_count", 0)),  # compagnies sur la liaison
+        })
+    return pd.DataFrame(rows).set_index("Airport_ID").sort_values("airline_count", ascending=False)
+
+
 if __name__ == "__main__":
+    pd.set_option("display.width", 200)
     G = load_graph()
-    print(graph_summary(G))
+    print("=== résumé ===", graph_summary(G, compare_random=True), sep="\n")
+    print("=== top 10 degrés ===", degree_table(G).head(10)[["IATA", "City", "degree"]], sep="\n")
+    cent = load_centralities(G)
+    print("=== top 10 betweenness ===", cent.head(10)[["IATA", "City", "degree", "rank_degree", "betweenness"]], sep="\n")
+    comp = component_summary(G)
+    print("=== composantes ===", comp.groupby("type")["size"].agg(["count", "max"]), sep="\n")
+    communities, q = detect_communities(G)
+    print(f"=== communautés : {communities['community'].nunique()}, modularité {q:.3f} ===")
+    print(community_summary(communities)[["community", "size", "main_hubs"]])
