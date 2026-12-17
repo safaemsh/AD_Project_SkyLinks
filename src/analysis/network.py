@@ -142,6 +142,70 @@ def component_summary(G):
     return pd.DataFrame(rows)
 
 
+# version non orientée de G : A -> B et B -> A fusionnées, poids = somme des route_count des deux sens
+def undirected_weighted(G, giant_only=True):
+    U = nx.Graph()
+    U.add_nodes_from(G.nodes(data=True))
+    for u, v, d in G.edges(data=True):
+        if U.has_edge(u, v):
+            U[u][v]["route_count"] += d["route_count"]  # le retour existe déjà : on additionne
+        else:
+            U.add_edge(u, v, route_count=d["route_count"])
+    if giant_only:  # on garde la composante géante (sans les îlots de l'étape 7)
+        U = U.subgraph(max(nx.connected_components(U), key=len)).copy()
+    return U
+
+
+# Louvain : renvoie (DataFrame aéroport -> communauté, modularité), communautés numérotées par taille (0 = la plus grande)
+def detect_communities(G, weight="route_count", resolution=1.0, seed=42):
+    U = undirected_weighted(G)
+    parts = nx.community.louvain_communities(U, weight=weight, resolution=resolution, seed=seed)  # seed : résultat reproductible
+    parts = sorted(parts, key=len, reverse=True)
+    modularity = nx.community.modularity(U, parts, weight=weight)
+
+    labels = {a: i for i, comp in enumerate(parts) for a in comp}
+    df = pd.DataFrame.from_dict(dict(U.nodes(data=True)), orient="index")[Node_Columns]
+    df["community"] = pd.Series(labels)
+    df["degree"] = pd.Series(dict(U.degree()))
+    df.index.name = "Airport_ID"
+    return df.sort_values(["community", "degree"], ascending=[True, False]), modularity
+
+
+# une ligne par communauté : taille, pays principaux et principaux hubs
+def community_summary(communities, top=5):
+    rows = []
+    for c, grp in communities.groupby("community"):
+        countries = grp["Country"].value_counts()
+        rows.append({
+            "community": c,
+            "size": len(grp),
+            "n_countries": len(countries),
+            "main_countries": ", ".join(f"{k} ({v})" for k, v in countries.head(top).items()),
+            "main_hubs": ", ".join(grp.nlargest(top, "degree")["IATA"].astype(str)),  # aéroports les plus connectés de la communauté
+        })
+    return pd.DataFrame(rows)
+
+
+# relance Louvain avec plusieurs seeds et compare chaque partition à celle de la première seed (ARI, NMI)
+def community_stability(G, seeds=range(10), weight="route_count", resolution=1.0):
+    from sklearn.metrics import adjusted_rand_score, normalized_mutual_info_score
+
+    rows, ref = [], None
+    for s in seeds:
+        df, q = detect_communities(G, weight=weight, resolution=resolution, seed=s)
+        labels = df["community"].sort_index()
+        if ref is None:
+            ref = labels  # partition de référence
+        rows.append({
+            "seed": s,
+            "n_communities": labels.nunique(),
+            "modularity": q,
+            "ARI": adjusted_rand_score(ref, labels),  # 1 = même partition (à la numérotation près)
+            "NMI": normalized_mutual_info_score(ref, labels),
+        })
+    return pd.DataFrame(rows)
+
+
 if __name__ == "__main__":
     G = load_graph()
     print(graph_summary(G))
