@@ -121,6 +121,27 @@ def load_centralities(G=None, recompute=False):
     return df
 
 
+# une ligne par composante (faible ou forte) : taille, part des noeuds, pays et aéroports
+def component_summary(G):
+    n = G.number_of_nodes()
+    rows = []
+    for kind, comps in [("faible", nx.weakly_connected_components(G)),  # on ignore le sens des liaisons
+                        ("forte", nx.strongly_connected_components(G))]:  # aller ET retour possibles
+        for i, comp in enumerate(sorted(comps, key=len, reverse=True)):  # 0 = composante géante
+            countries = sorted({G.nodes[a]["Country"] for a in comp if G.nodes[a]["Country"]})
+            small = len(comp) < 50  # listes détaillées seulement pour les petites composantes
+            rows.append({
+                "type": kind,
+                "component": i,
+                "size": len(comp),
+                "share": len(comp) / n,
+                "n_countries": len(countries),
+                "countries": ", ".join(countries) if small else "",
+                "airports": ", ".join(sorted(str(G.nodes[a]["IATA"]) for a in comp)) if small else "",
+            })
+    return pd.DataFrame(rows)
+
+
 if __name__ == "__main__":
     G = load_graph()
     print(graph_summary(G))
