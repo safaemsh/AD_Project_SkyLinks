@@ -44,15 +44,35 @@ def load_graph(keep_loops=False):
     data = load_network_data()
     return build_graph(data["airports"], data["routes"], keep_loops=keep_loops)
 
-#Quelques chiffres de base sur le graphe, sous forme de DataFrame.
-def graph_summary(G):
+def graph_summary(G, compare_random=False, seed=42):
+    """
+    Indicateurs globaux du réseau, sous forme de DataFrame (indicateur, valeur).
+
+    - densité, degré moyen et réciprocité sont calculés sur le graphe orienté G ;
+    - le clustering (moyen et transitivité) est calculé sur la version non orientée,
+      car la notion de triangle A-B-C n'a pas besoin du sens des liaisons.
+    - compare_random=True ajoute le clustering d'un graphe aléatoire (Erdős–Rényi)
+      ayant le même nombre de noeuds et d'arêtes, comme point de comparaison.
+    """
+    G_und = G.to_undirected()
+    n = G.number_of_nodes()
+
     summary = {
-        "noeuds": G.number_of_nodes(),
-        "arêtes": G.number_of_edges(),
+        "noeuds": n,
+        "arêtes orientées": G.number_of_edges(),
+        "arêtes non orientées": G_und.number_of_edges(),
         "boucles": nx.number_of_selfloops(G),
         "densité": nx.density(G),
+        "degré moyen (non orienté)": 2 * G_und.number_of_edges() / n,
         "réciprocité": nx.reciprocity(G),
+        "clustering moyen": nx.average_clustering(G_und),
+        "transitivité": nx.transitivity(G_und),
     }
+
+    if compare_random:
+        R = nx.gnm_random_graph(n, G_und.number_of_edges(), seed=seed)
+        summary["clustering moyen (graphe aléatoire)"] = nx.average_clustering(R)
+
     return pd.DataFrame(summary.items(), columns=["indicateur", "valeur"])
 
 
