@@ -171,3 +171,118 @@ def community_size_bar(summary, max_colored=8):
     fig.update_xaxes(title="nombre d'aéroports", showgrid=False, showticklabels=False)
     return _layout(fig, "Taille des communautés (Louvain)", "Communautés nommées par leur principal hub",
                    height=max(400, 26 * len(s) + 160))
+
+
+GROUP_COLORS = {"Petits réseaux": SERIES[3], "Réseaux moyens": SERIES[0], "Grands réseaux": SERIES[1]}
+
+
+def _group_color(groupe, i):
+    return GROUP_COLORS.get(groupe, SERIES[i % len(SERIES)])
+
+
+def simple_bar(df, value, label, title, subtitle=None, value_title=None):
+    d = df.sort_values(value)
+    fig = go.Figure(go.Bar(
+        x=d[value], y=d[label].astype(str), orientation="h", marker_color=SERIES[0],
+        text=d[value].map(lambda v: f"{v:,}".replace(",", " ")), textposition="outside", textfont=dict(color=INK_2),
+        hovertemplate="<b>%{y}</b> : %{x}<extra></extra>",
+    ))
+    fig.update_layout(bargap=0.35)
+    fig.update_xaxes(title=value_title or value, showgrid=False, showticklabels=False)
+    return _layout(fig, title, subtitle, height=max(400, 26 * len(d) + 160))
+
+
+def k_choice_chart(scores, k_retenu=None):
+    from plotly.subplots import make_subplots
+
+    fig = make_subplots(rows=1, cols=2, subplot_titles=("Inertie (méthode du coude)", "Score silhouette"))
+    fig.add_trace(go.Scatter(x=scores["k"], y=scores["inertie"], mode="lines+markers", line=dict(color=SERIES[0]),
+                             name="inertie", hovertemplate="k = %{x} : inertie %{y:.0f}<extra></extra>"), row=1, col=1)
+    fig.add_trace(go.Scatter(x=scores["k"], y=scores["silhouette"], mode="lines+markers", line=dict(color=SERIES[1]),
+                             name="silhouette", hovertemplate="k = %{x} : silhouette %{y:.3f}<extra></extra>"), row=1, col=2)
+    if k_retenu is not None:
+        for col in (1, 2):
+            fig.add_vline(x=k_retenu, line=dict(width=1.5, dash="dash", color=INK_2), row=1, col=col)
+    fig.update_xaxes(title="nombre de groupes k", dtick=1)
+    fig.update_layout(showlegend=False)
+    fig.update_annotations(font=dict(size=13, color=INK_2))
+    return _layout(fig, "Combien de groupes de pays ?",
+                   "Inertie : plus bas = groupes plus serrés · silhouette : plus haut = groupes mieux séparés",
+                   height=420)
+
+
+def cluster_map(clusters, highlight=None):
+    fig = go.Figure()
+    for i, (groupe, sub) in enumerate(clusters.sort_values("cluster").groupby("groupe", sort=False)):
+        couleur = _group_color(groupe, i) if highlight in (None, groupe) else GREY
+        fig.add_trace(go.Choropleth(
+            locations=sub["Country"], locationmode="country names", z=[1] * len(sub),
+            colorscale=[[0, couleur], [1, couleur]], showscale=False, name=groupe, showlegend=True,
+            marker_line_color="white", marker_line_width=0.5,
+            customdata=np.stack([sub["groupe"], sub["n_aeroports"], sub["routes_sortantes"], sub["n_pays_connectes"]], axis=1),
+            hovertemplate="<b>%{location}</b><br>%{customdata[0]}<br>aéroports : %{customdata[1]}<br>"
+                          "routes au départ : %{customdata[2]}<br>pays reliés : %{customdata[3]}<extra></extra>",
+        ))
+    fig.update_geos(projection_type="natural earth", lataxis_range=[-58, 85], showframe=False,
+                    showcountries=True, countrycolor="white", showland=True, landcolor="#f2f2f2", coastlinecolor=GREY)
+    fig.update_layout(legend=dict(title="groupe", x=0.01, y=0.05, xanchor="left", yanchor="bottom",
+                                  bgcolor="rgba(255,255,255,0.85)"))
+    return _layout(fig, "Carte des groupes de pays (K-Means)",
+                   "Pays gris clair : non reconnus par la carte ou absents des données", height=560)
+
+
+def cluster_scatter(clusters, highlight=None):
+    fig = go.Figure()
+    for i, (groupe, sub) in enumerate(clusters.sort_values("cluster").groupby("groupe", sort=False)):
+        couleur = _group_color(groupe, i) if highlight in (None, groupe) else GREY
+        fig.add_trace(go.Scatter(
+            x=sub["routes_sortantes"] + 1, y=sub["n_pays_connectes"], mode="markers", name=groupe,
+            marker=dict(size=9, color=couleur, opacity=0.8, line=dict(width=1, color="white")),
+            customdata=np.stack([sub["Country"], sub["n_aeroports"], sub["routes_sortantes"]], axis=1),
+            hovertemplate="<b>%{customdata[0]}</b><br>routes au départ : %{customdata[2]}<br>"
+                          "pays reliés : %{y}<br>aéroports : %{customdata[1]}<extra></extra>",
+        ))
+    fig.update_xaxes(type="log", title="routes au départ du pays (+1, échelle log)", tickvals=[1, 3, 10, 30, 100, 300, 1000, 3000, 10000])
+    fig.update_yaxes(title="nombre de pays reliés", rangemode="tozero")
+    fig.update_layout(legend=dict(orientation="h", y=1.02, x=1, xanchor="right", yanchor="bottom"))
+    return _layout(fig, "Chaque point est un pays",
+                   "Plus un pays a de routes, plus il est relié à de pays différents")
+
+
+def cluster_profile_chart(profiles, features, labels=None):
+    labels = labels or {}
+    fig = go.Figure()
+    for i, (_, ligne) in enumerate(profiles.sort_values("cluster").iterrows()):
+        fig.add_trace(go.Bar(
+            x=[labels.get(f, f) for f in features], y=[ligne[f] for f in features], name=ligne["groupe"],
+            marker_color=_group_color(ligne["groupe"], i), text=[f"{ligne[f]:g}" for f in features],
+            textposition="outside", textfont=dict(color=INK_2),
+            hovertemplate=ligne["groupe"] + "<br>%{x} : %{y} (médiane)<extra></extra>",
+        ))
+    fig.update_yaxes(type="log", title="valeur médiane du groupe (échelle log)")
+    fig.update_layout(barmode="group", bargap=0.25, legend=dict(orientation="h", y=1.02, x=1, xanchor="right", yanchor="bottom"))
+    return _layout(fig, "Profil type de chaque groupe", "Valeur médiane : la moitié des pays du groupe est au-dessus, l'autre au-dessous")
+
+
+def destinations_map(origin, destinations):
+    fig = go.Figure()
+    for _, d in destinations.iterrows():
+        fig.add_trace(go.Scattergeo(lon=[origin["Longitude"], d["Longitude"]], lat=[origin["Latitude"], d["Latitude"]],
+                                    mode="lines", line=dict(width=1, color=SERIES[0]), opacity=0.35,
+                                    hoverinfo="skip", showlegend=False))
+    fig.add_trace(go.Scattergeo(
+        lon=destinations["Longitude"], lat=destinations["Latitude"], mode="markers", name="destinations",
+        marker=dict(size=6, color=SERIES[0], line=dict(width=0.5, color="white")),
+        customdata=np.stack([destinations["IATA"], destinations["City"], destinations["Country"],
+                             destinations["direction"], destinations["airline_count"]], axis=1),
+        hovertemplate="<b>%{customdata[0]}</b> — %{customdata[1]} (%{customdata[2]})<br>"
+                      "%{customdata[3]} · %{customdata[4]} compagnie(s)<extra></extra>",
+    ))
+    fig.add_trace(go.Scattergeo(lon=[origin["Longitude"]], lat=[origin["Latitude"]], mode="markers", name=origin["IATA"],
+                                marker=dict(size=14, color=SERIES[1], line=dict(width=2, color="white")),
+                                hovertemplate=f"<b>{origin['Name']}</b><extra></extra>"))
+    fig.update_geos(projection_type="natural earth", lataxis_range=[-58, 85], showframe=False, showcountries=True,
+                    countrycolor="white", showland=True, landcolor="#f2f2f2", coastlinecolor=GREY)
+    fig.update_layout(showlegend=False)
+    return _layout(fig, f"Destinations directes depuis {origin['IATA']} · {origin['City']}",
+                   f"{len(destinations)} aéroports reliés directement (départ, arrivée ou aller-retour)", height=560)
