@@ -23,3 +23,11 @@ __pycache__/
 
 # Documentation et rapports locaux
 reports/
+
+SkyLinks_documentation_equipe.md
+
+# Supports de cours (non publiés)
+ressources_prof_cours/
+
+# PyCharm
+.idea/

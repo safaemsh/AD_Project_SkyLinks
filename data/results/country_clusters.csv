@@ -1,0 +1,238 @@
+Country,n_aeroports,routes_sortantes,routes_entrantes,routes_internationales,n_pays_connectes,cluster,groupe
+Afghanistan,22,43,41,29,8,1,Réseaux moyens
+Albania,5,36,36,36,7,1,Réseaux moyens
+Algeria,44,211,211,129,28,2,Grands réseaux
+American Samoa,2,1,1,1,1,0,Petits réseaux
+Angola,25,78,77,33,22,1,Réseaux moyens
+Anguilla,1,6,6,6,4,0,Petits réseaux
+Antarctica,7,0,0,0,0,0,Petits réseaux
+Antigua and Barbuda,2,35,34,35,16,1,Réseaux moyens
+Argentina,96,255,256,89,21,2,Grands réseaux
+Armenia,5,46,46,46,13,1,Réseaux moyens
+Aruba,1,44,46,44,9,1,Réseaux moyens
+Australia,334,1112,1096,336,34,2,Grands réseaux
+Austria,20,388,388,373,59,2,Grands réseaux
+Azerbaijan,8,72,73,69,22,1,Réseaux moyens
+Bahamas,34,139,140,85,9,1,Réseaux moyens
+Bahrain,2,84,86,84,23,1,Réseaux moyens
+Bangladesh,10,104,105,71,19,1,Réseaux moyens
+Barbados,1,23,23,23,15,1,Réseaux moyens
+Belarus,12,54,54,54,28,1,Réseaux moyens
+Belgium,24,412,410,411,62,2,Grands réseaux
+Belize,3,25,25,17,5,1,Réseaux moyens
+Benin,3,41,39,41,17,1,Réseaux moyens
+Bermuda,1,15,15,15,3,0,Petits réseaux
+Bhutan,3,5,5,5,3,0,Petits réseaux
+Bolivia,24,98,99,23,9,1,Réseaux moyens
+Bosnia and Herzegovina,4,20,20,18,10,1,Réseaux moyens
+Botswana,16,22,22,14,5,1,Réseaux moyens
+Brazil,264,1386,1383,200,33,2,Grands réseaux
+British Indian Ocean Territory,1,0,0,0,0,0,Petits réseaux
+British Virgin Islands,3,16,16,16,5,1,Réseaux moyens
+Brunei,2,23,23,23,10,1,Réseaux moyens
+Bulgaria,13,89,89,83,24,1,Réseaux moyens
+Burkina Faso,2,35,35,33,14,1,Réseaux moyens
+Burma,43,104,104,41,13,1,Réseaux moyens
+Burundi,2,13,14,13,4,0,Petits réseaux
+Cambodia,9,72,72,65,11,1,Réseaux moyens
+Cameroon,10,72,72,53,17,1,Réseaux moyens
+Canada,430,1836,1845,685,65,2,Grands réseaux
+Cape Verde,7,58,59,37,14,1,Réseaux moyens
+Cayman Islands,3,29,31,23,6,1,Réseaux moyens
+Central African Republic,2,3,3,3,3,0,Petits réseaux
+Chad,6,9,10,9,8,1,Réseaux moyens
+Chile,46,157,156,60,20,2,Grands réseaux
+China,241,8174,8174,1198,63,2,Grands réseaux
+Christmas Island,1,2,2,2,2,0,Petits réseaux
+Cocos (Keeling) Islands,1,1,1,1,1,0,Petits réseaux
+Colombia,75,353,353,120,22,2,Grands réseaux
+Comoros,4,10,10,10,6,1,Réseaux moyens
+Congo (Brazzaville),5,42,43,34,11,1,Réseaux moyens
+Congo (Kinshasa),44,65,66,26,12,1,Réseaux moyens
+Cook Islands,8,21,20,8,4,1,Réseaux moyens
+Costa Rica,31,130,127,67,12,1,Réseaux moyens
+Cote d'Ivoire,8,50,52,50,19,1,Réseaux moyens
+Croatia,14,204,205,182,25,2,Grands réseaux
+Cuba,32,96,91,78,23,2,Grands réseaux
+Cyprus,5,149,154,149,31,1,Réseaux moyens
+Czech Republic,24,192,193,188,38,2,Grands réseaux
+Denmark,31,309,309,286,46,2,Grands réseaux
+Djibouti,3,23,17,23,9,1,Réseaux moyens
+Dominica,2,17,18,17,9,1,Réseaux moyens
+Dominican Republic,14,164,161,159,28,2,Grands réseaux
+East Timor,3,4,4,4,3,0,Petits réseaux
+Ecuador,36,96,98,41,13,1,Réseaux moyens
+Egypt,24,305,303,266,46,2,Grands réseaux
+El Salvador,3,53,52,53,14,1,Réseaux moyens
+Equatorial Guinea,3,16,16,14,7,1,Réseaux moyens
+Eritrea,3,8,8,7,7,0,Petits réseaux
+Estonia,9,41,41,39,19,1,Réseaux moyens
+Ethiopia,29,127,130,95,49,2,Grands réseaux
+Falkland Islands,2,1,1,1,2,0,Petits réseaux
+Faroe Islands,7,4,4,4,2,0,Petits réseaux
+Fiji,19,69,65,41,14,1,Réseaux moyens
+Finland,51,219,220,163,38,2,Grands réseaux
+France,217,1925,1921,1442,116,2,Grands réseaux
+French Guiana,6,7,7,7,4,0,Petits réseaux
+French Polynesia,44,108,108,17,6,1,Réseaux moyens
+Gabon,13,25,25,25,14,1,Réseaux moyens
+Gambia,1,13,13,13,6,1,Réseaux moyens
+Georgia,5,48,49,45,19,1,Réseaux moyens
+Germany,249,2352,2336,2140,100,2,Grands réseaux
+Ghana,6,64,63,44,24,1,Réseaux moyens
+Gibraltar,1,6,6,6,1,0,Petits réseaux
+Greece,55,787,814,552,42,2,Grands réseaux
+Greenland,56,55,55,3,2,1,Réseaux moyens
+Grenada,1,14,15,14,7,1,Réseaux moyens
+Guadeloupe,7,33,33,27,10,1,Réseaux moyens
+Guam,2,35,35,35,10,1,Réseaux moyens
+Guatemala,10,40,43,38,10,1,Réseaux moyens
+Guernsey,2,20,20,18,5,1,Réseaux moyens
+Guinea,8,18,18,18,8,1,Réseaux moyens
+Guinea-Bissau,3,7,7,7,5,0,Petits réseaux
+Guyana,13,9,9,9,7,1,Réseaux moyens
+Haiti,6,27,27,25,8,1,Réseaux moyens
+Honduras,12,67,65,44,8,1,Réseaux moyens
+Hong Kong,3,354,354,354,42,2,Grands réseaux
+Hungary,16,100,99,100,33,1,Réseaux moyens
+Iceland,22,52,53,46,14,1,Réseaux moyens
+India,148,1381,1379,426,49,2,Grands réseaux
+Indonesia,145,829,827,220,19,2,Grands réseaux
+Iran,82,413,415,119,29,2,Grands réseaux
+Iraq,16,73,72,73,14,1,Réseaux moyens
+Ireland,17,295,295,291,34,2,Grands réseaux
+Isle of Man,1,11,11,11,2,0,Petits réseaux
+Israel,17,147,145,135,40,2,Grands réseaux
+Italy,83,1776,1779,1351,80,2,Grands réseaux
+Jamaica,6,75,72,72,16,1,Réseaux moyens
+Japan,123,1281,1286,658,40,2,Grands réseaux
+Jersey,1,38,38,38,7,1,Réseaux moyens
+Johnston Atoll,1,0,0,0,0,0,Petits réseaux
+Jordan,6,110,111,108,34,1,Réseaux moyens
+Kazakhstan,26,207,205,101,24,2,Grands réseaux
+Kenya,35,201,200,133,46,2,Grands réseaux
+Kiribati,18,7,7,7,4,1,Réseaux moyens
+Kuwait,3,119,118,119,26,1,Réseaux moyens
+Kyrgyzstan,9,76,74,70,8,1,Réseaux moyens
+Laos,14,48,48,30,7,1,Réseaux moyens
+Latvia,7,101,101,101,32,1,Réseaux moyens
+Lebanon,3,67,66,67,30,1,Réseaux moyens
+Lesotho,3,1,1,1,1,0,Petits réseaux
+Liberia,3,18,18,18,7,1,Réseaux moyens
+Libya,18,84,84,63,12,1,Réseaux moyens
+Lithuania,10,80,80,80,26,1,Réseaux moyens
+Luxembourg,1,70,70,70,20,1,Réseaux moyens
+Macau,1,79,79,79,9,1,Réseaux moyens
+Macedonia,2,23,23,23,13,1,Réseaux moyens
+Madagascar,43,67,66,25,8,1,Réseaux moyens
+Malawi,10,17,18,15,6,1,Réseaux moyens
+Malaysia,40,561,561,305,38,2,Grands réseaux
+Maldives,11,56,53,40,15,1,Réseaux moyens
+Mali,9,28,27,28,15,1,Réseaux moyens
+Malta,2,113,113,113,27,1,Réseaux moyens
+Marshall Islands,8,7,7,5,4,0,Petits réseaux
+Martinique,1,23,23,23,10,1,Réseaux moyens
+Mauritania,11,19,18,13,7,1,Réseaux moyens
+Mauritius,2,42,42,40,16,1,Réseaux moyens
+Mayotte,1,15,15,15,6,1,Réseaux moyens
+Mexico,84,1059,1053,484,25,2,Grands réseaux
+Micronesia,4,9,9,5,3,0,Petits réseaux
+Midway Islands,1,0,0,0,0,0,Petits réseaux
+Moldova,5,34,34,34,15,1,Réseaux moyens
+Mongolia,13,32,32,13,7,1,Réseaux moyens
+Montenegro,2,27,27,27,11,1,Réseaux moyens
+Montserrat,1,0,0,0,0,0,Petits réseaux
+Morocco,22,309,308,288,51,2,Grands réseaux
+Mozambique,19,61,61,23,6,1,Réseaux moyens
+Myanmar,1,0,0,0,0,0,Petits réseaux
+Namibia,18,32,32,19,7,1,Réseaux moyens
+Nauru,1,3,3,3,3,0,Petits réseaux
+Nepal,34,51,51,35,14,1,Réseaux moyens
+Netherlands,26,570,566,566,84,2,Grands réseaux
+Netherlands Antilles,5,101,99,87,24,1,Réseaux moyens
+New Caledonia,11,36,36,13,7,1,Réseaux moyens
+New Zealand,60,218,248,104,20,2,Grands réseaux
+Nicaragua,13,15,14,15,5,1,Réseaux moyens
+Niger,7,17,17,17,9,1,Réseaux moyens
+Nigeria,28,120,119,64,33,2,Grands réseaux
+Niue,1,1,0,1,1,0,Petits réseaux
+Norfolk Island,1,3,2,3,2,0,Petits réseaux
+North Korea,5,5,5,5,3,0,Petits réseaux
+Northern Mariana Islands,3,12,12,10,4,0,Petits réseaux
+Norway,63,643,643,341,38,2,Grands réseaux
+Oman,8,110,110,106,25,1,Réseaux moyens
+Pakistan,54,282,284,166,24,2,Grands réseaux
+Palau,1,10,9,10,6,0,Petits réseaux
+Palestine,1,0,0,0,0,0,Petits réseaux
+Panama,13,117,118,108,31,1,Réseaux moyens
+Papua New Guinea,35,153,153,17,8,1,Réseaux moyens
+Paraguay,9,22,22,18,8,1,Réseaux moyens
+Peru,43,180,179,84,20,2,Grands réseaux
+Philippines,71,395,394,155,24,2,Grands réseaux
+Poland,41,363,362,339,40,2,Grands réseaux
+Portugal,35,530,541,429,38,2,Grands réseaux
+Puerto Rico,10,116,116,102,18,1,Réseaux moyens
+Qatar,3,188,187,188,62,1,Réseaux moyens
+Reunion,3,22,24,22,7,1,Réseaux moyens
+Romania,20,178,177,151,28,2,Grands réseaux
+Russia,264,1806,1813,870,70,2,Grands réseaux
+Rwanda,3,41,39,39,14,1,Réseaux moyens
+Saint Helena,1,0,0,0,0,0,Petits réseaux
+Saint Kitts and Nevis,2,19,20,15,7,1,Réseaux moyens
+Saint Lucia,2,30,28,30,11,1,Réseaux moyens
+Saint Pierre and Miquelon,2,3,3,3,1,0,Petits réseaux
+Saint Vincent and the Grenadines,5,4,5,4,5,0,Petits réseaux
+Samoa,3,5,6,5,4,0,Petits réseaux
+Sao Tome and Principe,2,3,4,3,3,0,Petits réseaux
+Saudi Arabia,45,545,556,394,44,2,Grands réseaux
+Senegal,11,70,69,66,25,1,Réseaux moyens
+Serbia,6,106,105,106,28,1,Réseaux moyens
+Seychelles,8,14,14,12,7,1,Réseaux moyens
+Sierra Leone,7,22,22,22,10,1,Réseaux moyens
+Singapore,6,405,409,405,40,2,Grands réseaux
+Slovakia,8,26,25,23,9,1,Réseaux moyens
+Slovenia,5,33,33,33,18,1,Réseaux moyens
+Solomon Islands,24,54,54,8,4,1,Réseaux moyens
+Somalia,9,32,38,15,6,1,Réseaux moyens
+South Africa,99,265,265,149,43,2,Grands réseaux
+South Korea,29,587,587,505,45,2,Grands réseaux
+South Sudan,3,12,12,12,8,1,Réseaux moyens
+Spain,64,2530,2533,1951,74,2,Grands réseaux
+Sri Lanka,12,112,112,101,23,1,Réseaux moyens
+Sudan,18,52,51,35,14,1,Réseaux moyens
+Suriname,23,10,10,10,7,1,Réseaux moyens
+Svalbard,2,0,0,0,0,0,Petits réseaux
+Swaziland,2,1,1,1,1,0,Petits réseaux
+Sweden,77,472,474,305,42,2,Grands réseaux
+Switzerland,43,429,426,419,61,2,Grands réseaux
+Syria,6,0,0,0,0,0,Petits réseaux
+Taiwan,25,413,411,387,24,2,Grands réseaux
+Tajikistan,4,92,93,92,10,1,Réseaux moyens
+Tanzania,29,76,76,42,17,1,Réseaux moyens
+Thailand,50,604,603,402,55,2,Grands réseaux
+Togo,4,20,21,20,14,1,Réseaux moyens
+Tonga,6,5,5,5,3,0,Petits réseaux
+Trinidad and Tobago,2,39,40,37,15,1,Réseaux moyens
+Tunisia,13,194,197,177,31,2,Grands réseaux
+Turkey,76,972,980,670,97,2,Grands réseaux
+Turkmenistan,5,15,15,15,9,1,Réseaux moyens
+Turks and Caicos Islands,6,38,38,28,7,1,Réseaux moyens
+Tuvalu,1,1,1,1,1,0,Petits réseaux
+Uganda,12,35,34,31,16,1,Réseaux moyens
+Ukraine,39,213,211,185,34,2,Grands réseaux
+United Arab Emirates,17,740,730,731,91,2,Grands réseaux
+United Kingdom,167,2661,2635,2352,99,2,Grands réseaux
+United States,1512,13021,13016,2503,93,2,Grands réseaux
+Uruguay,11,26,26,26,8,1,Réseaux moyens
+Uzbekistan,13,141,140,120,22,1,Réseaux moyens
+Vanuatu,29,96,96,16,5,1,Réseaux moyens
+Venezuela,57,191,191,66,22,2,Grands réseaux
+Vietnam,25,287,287,161,21,2,Grands réseaux
+Virgin Islands,3,43,41,39,8,1,Réseaux moyens
+Wake Island,1,0,0,0,0,0,Petits réseaux
+Wallis and Futuna,2,4,4,2,2,0,Petits réseaux
+West Bank,1,0,0,0,0,0,Petits réseaux
+Western Sahara,3,7,7,7,2,0,Petits réseaux
+Yemen,11,93,90,58,16,1,Réseaux moyens
+Zambia,13,55,54,41,11,1,Réseaux moyens
+Zimbabwe,16,37,42,31,10,1,Réseaux moyens
